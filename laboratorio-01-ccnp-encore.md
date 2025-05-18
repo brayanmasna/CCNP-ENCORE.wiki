@@ -139,8 +139,40 @@ switchport access vlan 10
 !
 ```
 
+5. Creamos la vlan 7 como vlan nativa en cada swittch,preferible comenzar de abajo hacia arriba comernzar de sw3 ,sw2 y luego sw1 para configurar las troncales con la vlan nativa
+
+```
+vlan 7
+name nativa
+!
+interface range gigabitEthernet 0/1-2
+switchport trunk allowed vlan add 7
+switchport trunk native vlan 7   // se producira un mismatch de vlan nativa entre los switches
+				    esto no afecta al servicio de la red,ni se pierde gestion del switch
+				    pero si mostrara logs de mismastch en la consola del switch.
+				    para solucionar configurar vlan native en la interface troncal	
+```
+
+6.vamos agregar un servidor vlan40 en la fa0/3 del SW1 y fa0/4 del SW3
+  pasos
+  * asignar la vlan 40 en el puerto de cada switch
+  * configurar el servidor dns
+  * confgiurar el servidor http
+
+```
+servidor DNS ip 192.168.40.40 name www.cloudlab.com address:192.168.40.41
+servidor HTTP ip 192.168.40.41 index borramos Cisco Packet Tracer y lo ponemos cloud-lamb
+```  	
+7. desde una pc validamos ping y 192.168.40.41 y deberiamos acceder a la pagina
 
 
+![image](https://github.com/user-attachments/assets/bb89f62c-bc6e-46c0-bb38-4fc247eacbfb)
+
+![image](https://github.com/user-attachments/assets/acd3e92b-e0be-4e84-a8c9-49ba4d126df2)
+
+![image](https://github.com/user-attachments/assets/e5c521f2-8dce-4b91-8b5b-37d9a51c9bb7)
+
+![image](https://github.com/user-attachments/assets/46ffc5fb-0df8-45af-b66f-407b196d9df7)
 
 
 
