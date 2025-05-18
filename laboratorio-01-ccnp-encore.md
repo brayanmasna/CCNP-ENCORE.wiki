@@ -174,6 +174,7 @@ servidor HTTP ip 192.168.40.41 index borramos Cisco Packet Tracer y lo ponemos c
 
 ![image](https://github.com/user-attachments/assets/46ffc5fb-0df8-45af-b66f-407b196d9df7)
 
+![image](https://github.com/user-attachments/assets/75179899-9cc3-48ec-aba1-55708c0bbbe5)
 
 
 
